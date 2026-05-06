@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.16 0.015 60);
+  --foreground: oklch(0.95 0.02 80);
+  --card: oklch(0.20 0.018 60);
+  --card-foreground: oklch(0.95 0.02 80);
+  --primary: oklch(0.78 0.15 75);
+  --primary-foreground: oklch(0.15 0.015 60);
+  --secondary: oklch(0.25 0.02 50);
+  --secondary-foreground: oklch(0.95 0.02 80);
+  --muted: oklch(0.22 0.015 60);
+  --muted-foreground: oklch(0.70 0.03 70);
+  --accent: oklch(0.55 0.18 30);
+  --accent-foreground: oklch(0.98 0.01 80);
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.30 0.02 60 / 50%);
+  --input: oklch(0.25 0.02 60);
+  --ring: oklch(0.78 0.15 75);
+  --gold: oklch(0.82 0.14 80);
+  --gradient-warm: linear-gradient(135deg, oklch(0.55 0.18 30), oklch(0.78 0.15 75));
+  --shadow-glow: 0 20px 60px -15px oklch(0.55 0.18 30 / 0.5);
+  --shadow-elegant: 0 10px 40px -10px oklch(0 0 0 / 0.6);
+}
+
+.dark { color-scheme: dark; }
+
+* { border-color: var(--border); }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body, Inter, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: "Playfair Display", serif; letter-spacing: -0.02em; }
+
+.text-gold { color: var(--gold); }
+.bg-gradient-warm { background: var(--gradient-warm); }
+.shadow-glow { box-shadow: var(--shadow-glow); }
+.shadow-elegant { box-shadow: var(--shadow-elegant); }
+.text-balance { text-wrap: balance; }
+.font-display { font-family: "Playfair Display", serif; }
+.bg-card { background: var(--card); }
+.bg-input { background: var(--input); }
+.border-gold { border-color: var(--gold); }
+.hover\:border-gold:hover { border-color: var(--gold); }
+.focus\:border-gold:focus { border-color: var(--gold); }
+.hover\:text-gold:hover { color: var(--gold); }
+.group:hover .group-hover\:text-gold { color: var(--gold); }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, var(--gold) 0%, oklch(0.95 0.05 80) 50%, var(--gold) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
